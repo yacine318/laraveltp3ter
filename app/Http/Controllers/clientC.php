@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
 use App\Models\clientM;
 use App\Models\locationM;
@@ -44,11 +43,12 @@ class clientC extends Controller
         $laLoc->sesMateriaux()->attach($unMat);
         return redirect()->route('accueil');
     }
-    public function supprmat($idMateriaux)
-    {
-        $unMat = MateriauxM::find($idMateriaux);
-         $unMat->sesLocations()->detach();  
-        $unMat->delete();
-        return redirect()->route('accueil');
-    }
+    public function supprmat($idMateriaux, $idLocation)
+    
+{
+    $unMat = MateriauxM::find($idMateriaux);
+    $unMat->sesLocations()->detach($idLocation);
+    return redirect()->route('accueil');
+}
+    
 }

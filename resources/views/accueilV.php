@@ -16,7 +16,7 @@
                     echo "<ul>";
                     foreach($uneLoc->sesMateriaux as $unMat)
                     {
-                        echo"<li><a href='".url('/materiauxsupprimer/'.$unMat->idMateriaux)."'>".$unMat->libelleMateriaux."</a></li>";
+                     echo"<li>".$unMat->libelleMateriaux." >>> <a href='".url('/materiauxsupprimer/'.$unMat->idMateriaux.'/'.$uneLoc->idLocation)."'>supprimer</a></li>";
                     }
                     echo"</ul>";
                 }
